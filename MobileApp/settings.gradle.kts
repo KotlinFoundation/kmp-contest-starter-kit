@@ -38,6 +38,8 @@ plugins {
 
 include(":shared")
 include(":androidApp")
+include(":wearApp")
+include(":watchShared")
 include(":desktopApp")
 include(":webApp")
 include(":designsystem")
