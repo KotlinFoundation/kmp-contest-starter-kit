@@ -7,6 +7,9 @@ Compose Multiplatform mobile application targeting Android, iOS, Web (WASM), and
 ```
 ├── shared/            # Shared KMP library (commonMain, androidMain, iosMain, webMain, jvmMain)
 ├── androidApp/        # Android Application entry point
+├── wearApp/           # Wear OS (Android) Application entry point
+├── watchShared/       # Shared KMP library for Apple watchOS (watchosArm64, watchosSimulatorArm64, watchosDeviceArm64, jvm)
+├── watchApp/          # Apple watchOS SwiftUI companion app consuming WatchShared
 ├── desktopApp/        # JVM Desktop entry point
 ├── webApp/            # Wasm/JS browser entry point
 ├── designsystem/      # Reusable UI components library
@@ -65,6 +68,26 @@ Useful commands:
 
 # SHA1 for Firebase
 ./gradlew :androidApp:signingReport
+```
+
+## Wear OS
+
+To build the Wear OS application APK:
+```bash
+./gradlew :wearApp:assembleDebug
+# Output: wearApp/build/outputs/apk/debug/wearApp-debug.apk
+```
+
+## watchOS (Apple)
+
+`watchShared/` is a dedicated KMP library targeting `watchosArm64`, `watchosSimulatorArm64`, `watchosDeviceArm64`, and `jvm` (since `:shared` uses Compose Multiplatform and mobile-only libraries that do not publish watchOS artifacts). `watchApp/` contains the SwiftUI watchOS entry point consuming `WatchShared`.
+
+```bash
+# Run watchShared unit tests
+./gradlew :watchShared:jvmTest
+
+# On macOS, build the watchOS framework:
+./gradlew :watchShared:linkDebugFrameworkWatchosSimulatorArm64
 ```
 
 ## iOS

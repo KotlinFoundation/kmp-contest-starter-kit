@@ -44,6 +44,7 @@ room="3.0.1"
 spotless = "8.10.0"
 sqlite="2.7.0"
 uuid = "0.8.4"
+wearCompose = "1.4.1"
 
 [libraries]
 adapty = { module = "io.adapty:adapty-kmp", version.ref = "adapty" }
@@ -125,6 +126,9 @@ room-runtime = { module = "androidx.room3:room3-runtime", version.ref = "room" }
 sqlite-bundled = { module = "androidx.sqlite:sqlite-bundled", version.ref = "sqlite" }
 sqlite-web = { module = "androidx.sqlite:sqlite-web", version.ref = "sqlite" }
 uuid = { module = "com.benasher44:uuid", version.ref = "uuid" }
+wear-compose-foundation = { module = "androidx.wear.compose:compose-foundation", version.ref = "wearCompose" }
+wear-compose-material = { module = "androidx.wear.compose:compose-material", version.ref = "wearCompose" }
+wear-compose-navigation = { module = "androidx.wear.compose:compose-navigation", version.ref = "wearCompose" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
